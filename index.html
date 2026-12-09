@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified Market Brief — every number sourced, live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="kicker">THE NEWSROOM TOOL FOR CRYPTO CREATORS</div>
+      <h1>Verified Market Brief</h1>
+      <p class="tagline">Pick a token. Get a publish-ready market update where <strong>every number is pulled live from CoinGecko and cited</strong> — value, timestamp, endpoint. No invented stats. Ever.</p>
+    </div>
+    <div class="dateline" id="dateline">Loading edition…</div>
+  </div>
+</header>
+
+<div id="apiBanner" class="banner hidden" role="alert"></div>
+
+<main>
+  <!-- Market overview -->
+  <section class="card" id="overviewCard">
+    <div class="card-head">
+      <h2>Market Overview</h2>
+      <span class="src" id="overviewSrc"></span>
+    </div>
+    <div class="overview-grid" id="overviewGrid">
+      <div class="stat skeleton">Loading live market data…</div>
+    </div>
+  </section>
+
+  <!-- Token brief -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Token Brief</h2>
+      <span class="src">Source: CoinGecko <code>/coins/markets</code> + Solana mainnet RPC</span>
+    </div>
+    <div class="controls">
+      <label for="tokenSelect">Token</label>
+      <select id="tokenSelect"></select>
+      <span class="or">or</span>
+      <input id="tokenSearch" type="text" placeholder="Search any coin (e.g. Render)" autocomplete="off">
+      <button id="searchBtn" type="button">Search</button>
+      <button id="refreshBtn" type="button" class="primary">Generate brief</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+
+    <article id="briefCard" class="brief hidden" aria-live="polite">
+      <div class="brief-head">
+        <div>
+          <span id="briefName" class="brief-name"></span>
+          <span id="briefSymbol" class="brief-symbol"></span>
+          <span id="briefRank" class="brief-rank"></span>
+        </div>
+        <div id="briefPrice" class="brief-price"></div>
+      </div>
+      <div class="brief-grid" id="briefGrid"></div>
+      <div class="brief-foot" id="briefFoot"></div>
+    </article>
+
+    <div id="postBox" class="postbox hidden">
+      <div class="card-head">
+        <h3>Copy-ready post</h3>
+        <button id="copyBtn" type="button">Copy post</button>
+      </div>
+      <textarea id="postText" rows="7" readonly></textarea>
+      <p class="hint">Every figure in this post carries its source line. Screenshot it, post it, stand behind it.</p>
+    </div>
+  </section>
+
+  <!-- Claim check -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Claim Check</h2>
+      <span class="src">Verified against live CoinGecko data</span>
+    </div>
+    <p class="lede">About to post a stat? Paste the sentence here first. If the number doesn't match live data, we flag it <em>before</em> your audience does.</p>
+    <div class="controls">
+      <input id="claimInput" type="text" class="claim-input" placeholder='e.g. "BONK is up 40% this week" or "SOL is trading at $180"'>
+      <button id="claimBtn" type="button" class="primary">Check claim</button>
+    </div>
+    <div id="claimResult" class="claim-result hidden" aria-live="polite"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Data: CoinGecko public API (<code>api.coingecko.com/api/v3</code>), fetched live in your browser. If the API is unreachable or rate-limited, this page says so — it never fills gaps with invented numbers. Figures can move between fetch and posting; the citation timestamp is part of the post for exactly that reason.</p>
+    <p>For SOL, JUP, BONK and PYTH the brief also carries the token’s onchain supply, read live from Solana mainnet RPC (<code>getTokenSupply</code> / <code>getSupply</code>) with the slot it was read at. If Solana RPC is unreachable, the brief says so and the CoinGecko figures still stand.</p>
+    <p>Built for the Long Tail Hackathon (Superteam Earn × CoinGecko), Analytics / Data &amp; Media track.</p>
+    <p class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+  </footer>
+</main>
+
+<script src="claimcheck.js"></script>
+<script src="solana.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
