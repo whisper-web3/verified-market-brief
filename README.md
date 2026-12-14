@@ -95,9 +95,7 @@ onchain data).
 
 ![Verified Market Brief token brief](screenshots/analytics-2-brief.png)
 
-_Screenshots from the Dec 4 build — they predate the onchain-supply line added Dec 7, so fresh screenshots showing it are still owed before submission._ Only one usable screenshot exists so far (the home
-screenshot showed a fetch-error state and is not used as a showcase shot);
-a second, clean screenshot is still owed before submission.
+_Clean redesign preview render (Dec 14, 2026) — live site: https://whisper-web3.github.io/verified-market-brief/_
 
 ## Tests
 
@@ -121,7 +119,7 @@ node --test test/solana.test.js
 - `app.js` — API fetching, rendering, copy-post generation, UI wiring
 - `claimcheck.js` — pure claim parsing + verification logic (browser + Node)
 - `solana.js` — Solana mainnet onchain supply check (JSON-RPC `getTokenSupply` / `getSupply`), shared by the page and the tests
-- `screenshots/` — README screenshot (see note above — a second, fresh shot is owed)
+- `screenshots/` — README screenshot
 - `test/claimcheck.test.js` — Node test suite with CoinGecko-shaped fixtures
 - `test/solana.test.js` — Node tests for the Solana onchain logic, mocked RPC payloads
 - `BUILD-LOG.md` — what was actually run and observed during the build
